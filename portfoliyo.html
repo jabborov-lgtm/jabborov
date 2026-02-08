@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mobilograf | Portfolio</title>
+  <meta name="description" content="Mobilografiya xizmatlari: video, reels, montaj, kontent paketlar. Portfolio va aloqa." />
+
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --card:#101827;
+      --muted:#a7b0c0;
+      --text:#eaf0ff;
+      --brand:#7c5cff;
+      --brand2:#22c55e;
+      --line:rgba(255,255,255,.08);
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(124,92,255,.35), transparent 60%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(34,197,94,.18), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:22px}
+    header{
+      position:sticky; top:0; z-index:30;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,23,.55);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+    }
+    .logo{
+      display:flex; align-items:center; gap:10px; font-weight:800;
+      letter-spacing:.2px;
+    }
+    .logo-badge{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), #ff4fd8);
+      box-shadow: 0 12px 30px rgba(124,92,255,.35);
+    }
+    .menu{display:flex; gap:14px; align-items:center}
+    .menu a{
+      color:var(--muted);
+      padding:10px 10px;
+      border-radius:12px;
+    }
+    .menu a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      gap:10px;
+      cursor:pointer;
+      transition:.15s transform, .15s background;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.08)}
+    .btn.primary{
+      background:linear-gradient(135deg, var(--brand), #ff4fd8);
+      border:none;
+      box-shadow: 0 18px 45px rgba(124,92,255,.30);
+    }
+    .btn.green{
+      background:linear-gradient(135deg, var(--brand2), #16a34a);
+      border:none;
+      box-shadow: 0 18px 45px rgba(34,197,94,.18);
+    }
+
+    /* HERO */
+    .hero{
+      padding:34px 0 16px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero-left{padding:26px}
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      color:var(--muted);
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:14px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: var(--brand2);
+      box-shadow: 0 0 0 6px rgba(34,197,94,.12);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height:1.1;
+      letter-spacing:-.6px;
+    }
+    .lead{color:var(--muted); font-size: 16px; margin:0 0 18px}
+    .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:10px}
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      margin-top:18px;
+    }
+    .stat{
+      padding:12px 12px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 14px;
+    }
+    .stat b{display:block; font-size:18px}
+    .stat span{color:var(--muted); font-size:13px}
+
+    .hero-right{
+      display:flex;
+      flex-direction:column;
+    }
+    .video-card{
+      height:100%;
+      position:relative;
+      background:
+        radial-gradient(500px 240px at 30% 25%, rgba(124,92,255,.25), transparent 60%),
+        radial-gradient(500px 240px at 70% 30%, rgba(34,197,94,.18), transparent 60%),
+        rgba(255,255,255,.03);
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .preview{
+      flex:1;
+      border-radius: 16px;
+      border:1px dashed rgba(255,255,255,.18);
+      display:grid;
+      place-items:center;
+      min-height:240px;
+      background: rgba(0,0,0,.18);
+    }
+    .preview small{color:var(--muted)}
+    .chip-row{display:flex; flex-wrap:wrap; gap:8px}
+    .chip{
+      font-size:13px;
+      color:var(--muted);
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      padding:8px 10px;
+      border-radius: 999px;
+    }
+
+    /* SECTIONS */
+    section{padding:22px 0}
+    .section-title{
+      display:flex; align-items:end; justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: 22px;
+      letter-spacing:-.2px;
+    }
+    .section-title p{margin:0; color:var(--muted)}
+    .grid{
+      display:grid;
+      gap:12px;
+    }
+    .grid.cols-3{grid-template-columns: repeat(3, 1fr)}
+    .grid.cols-2{grid-template-columns: repeat(2, 1fr)}
+    .card{
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:16px;
+    }
+    .card h3{margin:0 0 6px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+    .icon{
+      width:40px; height:40px;
+      border-radius:14px;
+      display:grid; place-items:center;
+      background: rgba(124,92,255,.14);
+      border:1px solid rgba(124,92,255,.25);
+      margin-bottom:10px;
+      font-size:18px;
+    }
+
+    /* PORTFOLIO */
+    .work{
+      padding:0;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height: 190px;
+    }
+    .work .thumb{
+      height:140px;
+      border-radius: 16px;
+      background:
+        linear-gradient(135deg, rgba(124,92,255,.35), rgba(255,79,216,.20)),
+        rgba(255,255,255,.04);
+      border:1px solid var(--line);
+    }
+    .work .meta{
+      padding-top:10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .tag{
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid var(--line);
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+    }
+
+    /* PRICING */
+    .price{
+      position:relative;
+      overflow:hidden;
+    }
+    .price b{
+      font-size:24px;
+      display:block;
+      margin:8px 0 8px;
+    }
+    ul{margin:10px 0 0; padding-left:18px; color:var(--muted)}
+    li{margin:6px 0}
+
+    /* CONTACT */
+    form{display:grid; gap:10px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      outline:none;
+    }
+    textarea{min-height:110px; resize:vertical}
+    .two{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+
+    footer{
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      padding:20px 0 34px;
+      margin-top:18px;
+    }
+
+    /* MOBILE */
+    .burger{display:none}
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr; padding-top:22px}
+      .grid.cols-3{grid-template-columns:1fr}
+      .grid.cols-2{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+      .menu{display:none}
+      .burger{display:inline-flex}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#top">
+        <span class="logo-badge" aria-hidden="true"></span>
+        <span>Jabborov Mobilograf</span>
+      </a>
+
+      <nav class="menu" aria-label="Menu">
+        <a href="#services">Xizmatlar</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#pricing">Narxlar</a>
+        <a href="#reviews">Fikrlar</a>
+        <a href="#contact">Aloqa</a>
+      </nav>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="btn burger" href="#contact">📩</a>
+        <a class="btn primary" href="#contact">Buyurtma berish</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-card hero-left">
+        <div class="kicker"><span class="dot"></span> Mobilografiya • Reels • Montaj</div>
+        <h1>Kontentingizni telefon orqali ham “premium” ko‘rinishda qilamiz.</h1>
+        <p class="lead">
+          Brend, do‘kon, xizmat yoki shaxsiy blog uchun: ssenariy, suratga olish, montaj, subtitr, trend musiqalar va tezkor topshirish.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#portfolio">🎬 Ishlarimni ko‘rish</a>
+          <a class="btn" href="#contact">💬 Konsultatsiya</a>
+          <a class="btn green" href="https://t.me/jabborovv_me" target="_blank" rel="noopener">📲 Telegram</a>
+          <a class="btn" href="https://instagram.com/jabborovv_me" target="_blank" rel="noopener">📷 Instagram</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>50+</b><span>Tayyor video</span></div>
+          <div class="stat"><b>24 soat</b><span>Tezkor montaj</span></div>
+          <div class="stat"><b>4K</b><span>Export / Sifat</span></div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="video-card">
+          <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;">
+            <div>
+              <div style="font-weight:800;">Showreel / Demo</div>
+              <div style="color:var(--muted); font-size:13px;">Bu joyga video link qo‘shing</div>
+            </div>
+            <span class="tag">2026</span>
+          </div>
+
+          <div class="preview" title="Video preview">
+            <!-- Agar xohlasangiz, bu yerga iframe (YouTube/Instagram) qo‘shib qo‘yasiz -->
+            <div style="text-align:center">
+              <div style="font-size:42px">▶️</div>
+              <small>Video/YouTube linkni iframe qilib qo‘shing</small>
+            </div>
+          </div>
+
+          <div class="chip-row">
+            <span class="chip">Reels</span>
+            <span class="chip">Ads</span>
+            <span class="chip">Subtitrs</span>
+            <span class="chip">Color</span>
+            <span class="chip">Sound</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-title">
+        <div>
+          <h2>Xizmatlar</h2>
+          <p>Telefon + kreativ yondashuv = yaxshi natija</p>
+        </div>
+      </div>
+
+      <div class="grid cols-3">
+        <div class="card">
+          <div class="icon">🎥</div>
+          <h3>Suratga olish</h3>
+          <p>Do‘kon, kafe, salon, shaxsiy brend uchun kadrlar.</p>
+        </div>
+        <div class="card">
+          <div class="icon">✂️</div>
+          <h3>Montaj</h3>
+          <p>Trend ritm, transition, subtitr, musiqaga mos kesish.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🧠</div>
+          <h3>Ssenariy & kontent</h3>
+          <p>G‘oya, hook, CTA, post reja — barchasi bir paketda.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <div class="section-title">
+        <div>
+          <h2>Portfolio</h2>
+          <p>Quyidagi bloklarga o‘zingizning ishlardan link qo‘ying</p>
+        </div>
+        <a class="btn" href="#contact">Hamkorlik</a>
+      </div>
+
+      <div class="grid cols-3">
+        <a class="card work" href="#" target="_blank" rel="noopener">
+          <div class="thumb"></div>
+          <div class="meta">
+            <div>
+              <div style="font-weight:700">Kafe Reels</div>
+              <div style="color:var(--muted); font-size:13px;">15s • Trend</div>
+            </div>
+            <span class="tag">Food</span>
+          </div>
+        </a>
+
+        <a class="card work" href="#" target="_blank" rel="noopener">
+          <div class="thumb"></div>
+          <div class="meta">
+            <div>
+              <div style="font-weight:700">Do‘kon reklama</div>
+              <div style="color:var(--muted); font-size:13px;">20s • Ads</div>
+            </div>
+            <span class="tag">Shop</span>
+          </div>
+        </a>
+
+        <a class="card work" href="#" target="_blank" rel="noopener">
+          <div class="thumb"></div>
+          <div class="meta">
+            <div>
+              <div style="font-weight:700">Salon before/after</div>
+              <div style="color:var(--muted); font-size:13px;">12s • Beauty</div>
+            </div>
+            <span class="tag">Beauty</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="section-title">
+        <div>
+          <h2>Narxlar</h2>
+          <p>Minimal paketlar (xohlasangiz o‘zgartirasiz)</p>
+        </div>
+      </div>
+
+      <div class="grid cols-3">
+        <div class="card price" style="border-color: rgba(124,92,255,.35); background: rgba(124,92,255,.08);">
+          <h3>Start</h3>
+          <b>300 000 so‘m</b>
+          <p>1 ta Reels (10–20s) + subtitr</p>
+          <ul>
+            <li>1 ta video</li>
+            <li>1 marta tuzatish</li>
+            <li>24–48 soat</li>
+          </ul>
+           <div style="margin-top: 12px;">
+            <a class="btn primary" href="#contact">Tanlash</a>
+          </div>
+        </div>
+        </div>
+        <div class="card price" style="border-color: rgba(124,92,255,.35); background: rgba(124,92,255,.08);">
+          <h3>Pro</h3>
+          <b>1 200 000 so‘m</b>
+          <p>Haftalik kontent paketi</p>
+          <ul>
+            <li>5 ta Reels</li>
+            <li>Hook + CTA</li>
+            <li>2 marta tuzatish</li>
+          </ul>
+          <div style="margin-top:12px">
+            <a class="btn primary" href="#contact">Tanlash</a>
+          </div>
+        </div>
+
+        <div class="card price" style="border-color: rgba(124,92,255,.35); background: rgba(124,92,255,.08);">
+          <h3>Biznes</h3>
+          <b>2 500 000 so‘m</b>
+          <p>Brend uchun full paket</p>
+          <ul>
+            <li>12 ta Reels</li>
+            <li>Kontent reja</li>
+            <li>Ustuvor topshirish</li>
+          </ul>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews">
+      <div class="section-title">
+        <div>
+          <h2>Mijoz fikrlari</h2>
+          <p>Bu yerga real komment/fikrlarni yozib qo‘yasiz</p>
+        </div>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>“Video juda zo‘r chiqdi!”</h3>
+          <p>1 kunda tayyor bo‘ldi, reels ko‘rishlarimiz oshdi. — <b>Aziza, salon</b></p>
+        </div>
+        <div class="card">
+          <h3>“Montaj ritmi super”</h3>
+          <p>Trend musiqalar bilan aynan kerakli uslubda. — <b>Otabek, kafe</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-title">
+        <div>
+          <h2>Aloqa</h2>
+          <p>Ariza qoldiring — tezda bog‘lanaman</p>
+        </div>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Buyurtma formasi</h3>
+          <p style="margin-bottom:12px;">Formani yuborganda, Telegram/Instagramga ham yozib qo‘ying.</p>
+
+          <form onsubmit="sendToTelegram(event)">
+            <div class="two">
+              <input id="name" name="name" placeholder="Ismingiz" required />
+              <input id="phone" name="phone" placeholder="Telefon raqam" required />
+            </div>
+            <input id="service" name="service" placeholder="Xizmat (Reels / Montaj / Kontent paket)" />
+            <textarea id="message" name="message" placeholder="Qisqacha: nima suratga olinadi, nechta video, deadline..."></textarea>
+
+            <button class="btn primary" type="submit">Yuborish</button>
+            <div style="color:var(--muted); font-size:12px;">
+              Eslatma: Telegram bot token/ID qo‘ymasangiz, forma demo holatda ishlaydi.
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Tezkor kontakt</h3>
+          <p>Quyidagilarni o‘zingizning akkauntingizga moslab o‘zgartiring.</p>
+
+          <div style="display:grid; gap:10px; margin-top:12px;">
+            <a class="btn green" href="https://t.me/jabborovv_me" target="_blank" rel="noopener">📲 Telegram: @jabborovv_me</a>
+            <a class="btn" href="https://instagram.com/jabborovv_me" target="_blank" rel="noopener">📷 Instagram: @jabborovv_me</a>
+            <a class="btn" href="tel:+998901234567">📞 Qo‘ng‘iroq:+998934869555</a>
+          </div>
+
+        
+            
+    
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container" style="padding:0">
+        © <span id="year"></span> Jabborov Mobilograf. Barcha huquqlar himoyalangan.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // DEMO: Telegramga yuborish (ixtiyoriy)
+    // Ishlashi uchun:
+    // 1) Telegramda bot yarating (BotFather) -> TOKEN oling
+    // 2) Chat ID ni oling (user yoki group)
+    // 3) Pastdagi TOKEN va CHAT_ID ni to'ldiring
+    const TELEGRAM_BOT_TOKEN = ""; // masalan: "123456:ABC-DEF..."
+    const TELEGRAM_CHAT_ID = "";   // masalan: "123456789"
+
+    async function sendToTelegram(e){
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const service = document.getElementById("service").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+
+      const text =
+`📩 Yangi buyurtma:
+👤 Ism: ${name}
+📞 Tel: ${phone}
+🎯 Xizmat: ${service || "-"}
+📝 Izoh: ${message || "-"}`;
+
+      // Token yo'q bo'lsa demo alert
+      if(!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID){
+        alert("Demo: ma'lumot qabul qilindi ✅\n\nTelegramga yuborish uchun TOKEN va CHAT_ID ni to'ldiring.");
+        e.target.reset();
+        return;
+      }
+
+      try{
+        const url = `7501241960:AAHzpnJcG0-qdre2ew4kIRRKMkl_0CUY3W8${TELEGRAM_BOT_TOKEN }/sendMessage`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: {"Content-Type":"application/json"},
+          body: JSON.stringify({ chat_id: 5721331432, })
+        });
+        if(!res.ok) throw new Error("Telegram API error");
+
+        alert("Yuborildi ✅ Tez orada bog'lanaman!");
+        e.target.reset();
+      }catch(err){
+        console.error(err);
+        alert("Xatolik ❌ Telegramga yuborilmadi. Qayta urinib ko‘ring.");
+      }
+    }
+  </script>
+</body>
+</html>
